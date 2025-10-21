@@ -1,0 +1,708 @@
+/*
+==================================================
+        VARIABLES GLOBALES Y RESET BÁSICO
+==================================================
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Definición de colores de énfasis */
+:root {
+    /* Colores principales de la presentación */
+    --color-primary: #667eea; 
+    --color-secondary: #764ba2;
+    --color-beer: #f39c12; 
+    
+    /* Colores para las nuevas cards de Hallazgos */
+    --color-success: #2ecc71;
+    --color-warning: #f1c40f;
+    --color-info: #3498db;
+    --color-danger: #e74c3c;
+    --color-text: #333;
+    --color-light-text: #555;
+    --color-background-soft: #f4f6f9;
+}
+
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Fondo oscuro para un look de presentación */
+    background: #1a1a2e; 
+    min-height: 100vh;
+    padding: 20px;
+    color: var(--color-text); /* Color de texto predeterminado para el contenido */
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    overflow: hidden;
+}
+
+/*
+==================================================
+                HEADER Y TÍTULOS
+==================================================
+*/
+
+.header {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    color: white;
+    padding: 50px;
+    /* Ajuste para que el nav quede parcialmente fuera */
+    padding-bottom: 70px; 
+    text-align: center;
+    position: relative;
+}
+
+.header h1 {
+    font-size: 3em;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.header .subtitle {
+    font-size: 1.3em;
+    opacity: 0.95;
+    font-weight: 300;
+}
+
+.header .date {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+/*
+==================================================
+            BARRA DE NAVEGACIÓN (PÍLDORA)
+==================================================
+*/
+
+.report-nav {
+    display: flex; 
+    justify-content: center; 
+    gap: 15px; 
+    margin-top: 25px; 
+    /* ELEVA LA BARRA sobre el content */
+    margin-bottom: -70px; 
+    position: relative;
+    z-index: 10; 
+    padding: 0 50px; 
+}
+
+.nav-button {
+    padding: 10px 20px;
+    /* Forma de píldora */
+    border-radius: 25px; 
+    text-decoration: none; 
+    font-size: 1em;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+    white-space: nowrap; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+}
+
+/* Botones INACTIVOS */
+.nav-button:not(.active) {
+    color: var(--color-primary); 
+    background-color: white; 
+    border: 2px solid #a8b0f8; 
+}
+
+.nav-button:not(.active):hover {
+    background-color: #f0f3ff; 
+    color: #5d67e2;
+    border-color: var(--color-primary);
+    transform: translateY(-2px); 
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* Botón ACTIVO */
+.nav-button.active {
+    color: white; 
+    background: var(--color-primary); 
+    border: 2px solid var(--color-primary); 
+    cursor: default;
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.5);
+}
+
+.nav-button.active:hover {
+    background: var(--color-primary);
+    color: white;
+    transform: none;
+    cursor: default;
+}
+
+
+/*
+==================================================
+                CONTENIDO DE SLIDES
+==================================================
+*/
+
+.content {
+    padding: 60px;
+    /* Espacio para el nav superpuesto */
+    padding-top: 100px; 
+    min-height: 600px;
+}
+
+.slide {
+    display: none;
+    animation: fadeIn 0.4s;
+}
+
+.slide.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(10px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+.slide-title {
+    font-size: 2.5em;
+    color: #1a1a2e;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 4px solid var(--color-primary);
+}
+
+/* Resumen Ejecutivo (Slide 0) */
+.big-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    transition: transform 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card .number {
+    font-size: 4em;
+    font-weight: bold;
+    margin: 15px 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.stat-card .label {
+    font-size: 1.1em;
+    opacity: 0.95;
+    font-weight: 500;
+}
+
+.stat-card .detail {
+    font-size: 0.9em;
+    margin-top: 10px;
+    opacity: 0.8;
+}
+
+.insight-box {
+    background: #f8f9fa;
+    border-left: 6px solid var(--color-primary);
+    padding: 30px;
+    margin: 30px 0;
+    border-radius: 10px;
+}
+
+.insight-box h3 {
+    color: var(--color-primary);
+    font-size: 1.5em;
+    margin-bottom: 15px;
+}
+
+.insight-box p {
+    color: var(--color-text);
+    line-height: 1.8;
+    font-size: 1.1em;
+}
+
+.emphasis {
+    background: linear-gradient(135deg, #f093fb30 0%, #f5576c30 100%);
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+/*
+==================================================
+        ESTILOS PARA HALLAZGOS CLAVE (NUEVO)
+==================================================
+*/
+
+.section-subtitle {
+    font-size: 1.5em;
+    color: var(--color-primary);
+    margin: 40px 0 20px 0;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 5px;
+}
+
+.hallazgos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.hallazgo-card {
+    background-color: var(--color-background-soft); /* Fondo ligeramente gris */
+    padding: 25px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    border-left: 5px solid transparent; /* Para la barra de color */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.hallazgo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.hallazgo-card .icon {
+    font-size: 2.2em;
+    margin-bottom: 10px;
+}
+
+.hallazgo-card h4 {
+    font-size: 1.3em;
+    margin-bottom: 8px;
+    color: var(--color-text);
+}
+
+.hallazgo-card p {
+    font-size: 0.9em;
+    line-height: 1.5;
+    color: var(--color-light-text);
+}
+
+/* Estilos dinámicos para la barra lateral y el color del ícono */
+.hallazgo-card.success {
+    border-left-color: var(--color-success);
+}
+.hallazgo-card.success .icon {
+    color: var(--color-success);
+}
+
+.hallazgo-card.warning {
+    border-left-color: var(--color-warning);
+}
+.hallazgo-card.warning .icon {
+    color: var(--color-warning);
+}
+
+.hallazgo-card.info {
+    border-left-color: var(--color-info);
+}
+.hallazgo-card.info .icon {
+    color: var(--color-info);
+}
+
+.hallazgo-card.danger {
+    border-left-color: var(--color-danger);
+}
+.hallazgo-card.danger .icon {
+    color: var(--color-danger);
+}
+
+.hallazgo-card.primary {
+    border-left-color: var(--color-primary);
+}
+.hallazgo-card.primary .icon {
+    color: var(--color-primary);
+}
+
+
+/* Gráficos y Contenido Visual (Slide 1) */
+.chart-grid {
+    display: grid;
+    /* Ajusta el layout de los 5 gráficos. Por ejemplo: 2x2 arriba y 1 abajo. */
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.chart-container {
+    width: 100%;
+    margin: 0; /* Ajustado para que el grid controle el espaciado */
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+/* Para que el último gráfico ocupe el ancho completo */
+.chart-grid .chart-container:last-child {
+    grid-column: span 2;
+}
+
+.chart-container canvas {
+    max-width: 100%;
+    height: auto !important;
+}
+
+/* Diseño de Contenido en Dos Columnas */
+.two-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin: 40px 0;
+}
+
+.highlight-card {
+    background: white;
+    border: 3px solid var(--color-primary);
+    border-radius: 15px;
+    padding: 30px;
+    transition: all 0.3s;
+}
+
+.highlight-card:hover {
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+    transform: translateY(-3px);
+}
+
+.highlight-card h4 {
+    color: var(--color-primary);
+    font-size: 1.3em;
+    margin-bottom: 15px;
+}
+
+.highlight-card ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.highlight-card li {
+    padding: 10px 0;
+    padding-left: 30px;
+    position: relative;
+    line-height: 1.6;
+    color: var(--color-text);
+}
+
+.highlight-card li:before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--color-primary);
+    font-size: 1.3em;
+}
+
+/* Comportamiento/Preferencias (Slide 2) - Grid de Hábitos */
+.habits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.habits-card {
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    text-align: left;
+}
+
+.habits-card .icon {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: var(--color-beer); /* Color de Cerveza/Oro */
+}
+
+.habits-card h4 {
+    font-size: 1.2em;
+    color: var(--color-primary);
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--color-beer); 
+    padding-bottom: 5px;
+}
+
+.habits-card p {
+    font-size: 0.9em;
+    color: var(--color-light-text);
+    line-height: 1.5;
+}
+
+.habits-card.full-width {
+    grid-column: span 3; 
+    display: flex; 
+    flex-direction: column;
+    align-items: flex-start; 
+}
+
+
+/* Impacto / ROI (Slide 3) */
+.roi-box {
+    background: #fff3cd;
+    border: 3px solid #ffc107;
+    padding: 30px;
+    border-radius: 15px;
+    margin: 30px 0;
+}
+
+.roi-box h3 {
+    color: #856404;
+    font-size: 1.6em;
+    margin-bottom: 20px;
+}
+
+.roi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.roi-item {
+    text-align: center;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.roi-item .metric {
+    font-size: 2.5em;
+    font-weight: bold;
+    /* Color de éxito o alto impacto */
+    color: #f5576c; 
+}
+
+.roi-item .text {
+    color: #856404;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* Plan de Acción (Slide 4) */
+.action-box {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 15px;
+    margin: 40px 0;
+}
+
+.action-box h3 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.action-item {
+    background: rgba(255,255,255,0.15);
+    padding: 25px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+.action-item h4 {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+.action-item p {
+    font-size: 0.95em;
+    line-height: 1.6;
+    opacity: 0.95;
+}
+
+/* Próximos Pasos (Slide 5) */
+.next-steps {
+    background: #d4edda;
+    border: 3px solid #28a745;
+    padding: 30px;
+    border-radius: 15px;
+    margin: 30px 0;
+}
+
+.next-steps h3 {
+    color: #155724;
+    font-size: 1.6em;
+    margin-bottom: 20px;
+}
+
+.timeline {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    position: relative;
+}
+
+.timeline:before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #28a745;
+    z-index: 0;
+}
+
+.timeline-item {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.timeline-dot {
+    width: 60px;
+    height: 60px;
+    background: white;
+    border: 4px solid #28a745;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #28a745;
+    font-size: 1.2em;
+}
+
+.timeline-item h4 {
+    color: #155724;
+    margin-bottom: 10px;
+}
+
+.timeline-item p {
+    color: #155724;
+    font-size: 0.9em;
+}
+
+/*
+==================================================
+                    RESPONSIVE
+==================================================
+*/
+
+@media (max-width: 992px) {
+    /* Ajustes generales */
+    .header, .content {
+        padding: 30px;
+    }
+
+    .report-nav {
+        gap: 10px;
+        padding: 0 30px;
+    }
+    
+    .content {
+        padding-top: 100px;
+    }
+    
+    /* Responsive Tablet */
+    .habits-grid {
+        grid-template-columns: 1fr 1fr; 
+    }
+    .habits-card.full-width {
+        grid-column: span 2; 
+    }
+    .chart-grid {
+        grid-template-columns: 1fr; /* Una columna para los gráficos en tablet */
+    }
+    .chart-grid .chart-container:last-child {
+        grid-column: span 1; /* Asegura que el último gráfico no se estire de forma rara */
+    }
+}
+
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2em;
+    }
+    .header .date {
+        position: static;
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    .content {
+        padding: 20px;
+        /* Más espacio para el nav apilado */
+        padding-top: 150px; 
+    }
+
+    /* Responsive Móvil */
+    .two-column, .roi-grid, .habits-grid, .action-grid, .hallazgos-grid {
+        grid-template-columns: 1fr; 
+    }
+    
+    .habits-card.full-width {
+        grid-column: span 1; 
+    }
+
+    .timeline {
+        flex-direction: column;
+    }
+
+    .timeline:before {
+        /* Esconde la línea horizontal en móvil */
+        display: none; 
+    }
+    
+    .timeline-item {
+        margin-bottom: 25px;
+        text-align: left;
+    }
+
+    .timeline-dot {
+        /* Simula la línea vertical con el dot a la izquierda */
+        margin: 0;
+        position: absolute;
+        left: 0;
+        width: 40px;
+        height: 40px;
+        font-size: 1em;
+    }
+
+    .timeline-item h4, .timeline-item p {
+        margin-left: 50px; /* Desplaza el texto a la derecha del dot */
+    }
+
+    .report-nav {
+        flex-direction: column; 
+        margin-bottom: -100px; 
+        gap: 8px;
+        padding: 0 20px;
+    }
+}
